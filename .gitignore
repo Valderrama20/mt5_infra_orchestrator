@@ -1,0 +1,37 @@
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Entornos virtuales de Python locales y cachés
+venv/
+env/
+.venv/
+__pycache__/
+*.pyc
+
+# Node Modules locales (que no deberían ir al repo de Docker principal)
+node_modules/
+dist/
+
+# Archivos de entorno y propiedades
+.env
+.env.*
+!.env.example
+*.log
+
+# Datos de MetaTrader5 que no deben versiónarse
+MetaTrader5-Docker/config/
+mt5_config/
+*.ex5
+*.mq5
+
+# Configuraciones varias
+.vscode/
+.idea/
+
+# Ignorar los submódulos para mantener los repositorios totalmente independientes
+bot-ai-trading-node/
+mt5-trading-api-python/
+
+bot_ai_trading_node/
+mt5_trading_api_python/

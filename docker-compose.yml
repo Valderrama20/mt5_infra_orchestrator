@@ -1,0 +1,45 @@
+services:
+  mt5:
+    build: ./MetaTrader5-Docker
+    container_name: mt5
+    cap_add:
+      - SYS_PTRACE
+    security_opt:
+      - seccomp=unconfined
+    ports:
+      - "3000:3000"   # VNC / noVNC web UI
+      - "8001:8001"   # RPyC Python API
+    volumes:
+      - mt5_config:/config
+      # Fix: mount patched start.sh that pins rpyc==5.3.1
+      # to avoid version mismatch between Linux and Wine Python.
+      # See: https://github.com/gmag11/MetaTrader5-Docker/issues/26
+      - ./docker/start.sh:/Metatrader/start.sh:ro
+    restart: unless-stopped
+  api:
+    build: ./mt5-trading-api-python
+    container_name: mt5_api
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./mt5-trading-api-python/.env
+    environment:
+      - MT5_HOST=mt5
+      - MT5_PORT=8001
+    depends_on:
+      - mt5
+    restart: unless-stopped
+
+  api_trade_node:
+    build: ./bot-ai-trading-node
+    container_name: api_trade_node
+    env_file:
+      - ./bot-ai-trading-node/.env
+    environment:
+      - LOCAL_API_URL=http://api:8000
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  mt5_config:
