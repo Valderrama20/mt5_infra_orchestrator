@@ -17,12 +17,12 @@ services:
       - ./docker/start.sh:/Metatrader/start.sh:ro
     restart: unless-stopped
   api:
-    build: ./mt5-trading-api-python
+    build: ../mt5_trading_api_python
     container_name: mt5_api
     ports:
       - "8000:8000"
     env_file:
-      - ./mt5-trading-api-python/.env
+      - ../mt5_trading_api_python/.env
     environment:
       - MT5_HOST=mt5
       - MT5_PORT=8001
@@ -31,10 +31,10 @@ services:
     restart: unless-stopped
 
   api_trade_node:
-    build: ./bot-ai-trading-node
+    build: ../bot_ai_trading_node
     container_name: api_trade_node
     env_file:
-      - ./bot-ai-trading-node/.env
+      - ../bot_ai_trading_node/.env
     environment:
       - LOCAL_API_URL=http://api:8000
     depends_on:
